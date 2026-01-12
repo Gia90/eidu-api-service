@@ -7,13 +7,12 @@
     "build": "tsc --build",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint '*/**/*.ts'",
-    "lint:fix": "eslint . --fix",
-    "typecheck": "tsc --noEmit"
+    "lint:fix": "eslint . --fix"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "^5.2.1"
   },
