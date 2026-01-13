@@ -7,6 +7,9 @@ const envSchema = z.object({
   NODE_ENV: z
     .union([z.literal("development"), z.literal("production")])
     .default("development"),
+  LOGGER: z
+    .union([z.literal("development"), z.literal("production")])
+    .default("development"),
 });
 
 const env = envSchema.parse(process.env);
