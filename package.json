@@ -7,7 +7,7 @@
     "prepare": "husky",
     "build": "tsc --build",
     "start": "node ./dist/src/server.js",
-    "dev": "npx tsx watch --env-file=.env ./src/server.ts",
+    "dev": "node --env-file=.env -r ts-node/register --watch ./src/server.ts",
     "test": "echo \"Error: no test specified\" && exit 1",
     "lint": "eslint '*/**/*.ts'",
     "lint:fix": "eslint . --fix",
@@ -19,13 +19,19 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "cls-rtracer": "^2.6.3",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
+    "morgan": "^1.10.1",
+    "ts-node": "^10.9.2",
+    "uuid": "^13.0.0",
+    "winston": "^3.19.0",
     "zod": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.2",
     "@types/express": "^5.0.6",
+    "@types/morgan": "^1.9.10",
     "@types/node": "^25.0.6",
     "@typescript-eslint/eslint-plugin": "^8.53.0",
     "@typescript-eslint/parser": "^8.53.0",
