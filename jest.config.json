@@ -1,0 +1,11 @@
+{
+  "collectCoverage": true,
+  "coverageDirectory": "coverage",
+  "testEnvironment": "node",
+  "testMatch": ["**/__tests__/**/*.test.ts"],
+  "preset": "ts-jest",
+  "extensionsToTreatAsEsm": [".ts"],
+  "moduleNameMapper": {
+    "@/(.*)": "<rootDir>/src/$1"
+    }
+}

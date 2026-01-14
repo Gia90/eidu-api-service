@@ -46,3 +46,6 @@ typings/
 
 # Ignore all local history of files
 .history
+
+# Jest 
+coverage/
