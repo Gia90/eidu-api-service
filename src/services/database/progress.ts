@@ -1,13 +1,14 @@
-// @TODO: fetch data from DB
+// @TODO: fetch data from real DB
 
 type Progress = {
   user_id: number;
   course_id: number;
   score: number;
   completed_at: string;
-  ai_recommendations: number[];
+  ai_recommendations: number[]; // IDs of the sugested courses, based on student specific analytics
 };
 
+// Mocked DB table
 const progressTable = new Map<string, Progress>([
   [
     "1-12345",

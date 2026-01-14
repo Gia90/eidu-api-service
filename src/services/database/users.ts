@@ -1,6 +1,23 @@
+// Mocked DB User table
 const usersData = [
-  { id: 1, email: "user1@example.com", password: "hashed_pass1" },
-  { id: 2, email: "user2@example.com", password: "hashed_pass2" },
+  {
+    id: 1,
+    email: "student@example.com",
+    password: "hashed_pass1",
+    groups: ["student"],
+  },
+  {
+    id: 2,
+    email: "admin@example.com",
+    password: "hashed_pass2",
+    groups: ["admin"],
+  },
+  {
+    id: 3,
+    email: "teacher@example.com",
+    password: "hashed_pass3",
+    groups: ["teacher"],
+  },
 ];
 
 // Mock hashing
@@ -13,10 +30,11 @@ const createUser = (email: string, password: string) => {
     id: usersData.length + 1,
     email,
     password: hash(password),
+    groups: ["student"],
   };
 
   usersData.push(newUser);
-  return { id: newUser.id, email: newUser.email };
+  return { id: newUser.id, email: newUser.email, groups: newUser.groups };
 };
 
 const getUser = (email: string, password: string) =>
