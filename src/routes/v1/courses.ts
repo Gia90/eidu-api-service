@@ -4,7 +4,6 @@ import express from "express";
 
 const coursesRouter = express.Router();
 
-// @TODO: fetch data from real DB
 // @IDEA: allow incremental updates to save bandwith
 
 // Mocked DB table

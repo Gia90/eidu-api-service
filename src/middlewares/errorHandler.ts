@@ -1,7 +1,5 @@
 import { NextFunction, Request, Response } from "express";
 
-// @TODO: Extend Error, add error code and handle any error by throwing them and catching all of them here
-
 const errorHandler = (
   _err: Error,
   _req: Request,

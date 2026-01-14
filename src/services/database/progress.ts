@@ -1,5 +1,3 @@
-// @TODO: fetch data from real DB
-
 type Progress = {
   user_id: number;
   course_id: number;

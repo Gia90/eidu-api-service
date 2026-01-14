@@ -1,7 +1,7 @@
 import express from "express";
 import correlationIdMiddleware from "./middlewares/correlationId";
 
-import errorHandler from "./middlewares/errorHanlder";
+import errorHandler from "./middlewares/errorHandler";
 import errorLogger from "./middlewares/errorLogger";
 import requestLoggerMiddleware from "./middlewares/requestLogger";
 
@@ -14,8 +14,6 @@ const app = express();
 // Middlewares
 app.use(correlationIdMiddleware);
 app.use(requestLoggerMiddleware);
-
-// @TODO: add openapi spec generation
 
 app.use(express.json());
 app.use(express.urlencoded());
