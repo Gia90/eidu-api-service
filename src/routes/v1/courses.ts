@@ -1,3 +1,5 @@
+import { validateRequestParams } from "@/middlewares/validation";
+import { courseIdParamsSchema as coursesIdSchema } from "@/schemas/courses";
 import express from "express";
 
 const coursesRouter = express.Router();
@@ -42,17 +44,20 @@ coursesRouter.get("/courses", (_req, res) => {
   res.status(200).send(coursesTable);
 });
 
-// @TODO: validate params with zod (https://stevekinney.com/courses/full-stack-typescript/using-zod-with-express)
 // Get a single course by ID
-coursesRouter.get("/courses/:id", (req, res) => {
-  const courseId = parseInt(req.params.id, 10);
-  const course = coursesTable.find((c) => c.id === courseId);
+coursesRouter.get(
+  "/courses/:id",
+  validateRequestParams(coursesIdSchema),
+  (req, res) => {
+    const courseId = coursesIdSchema.parse(req.params).id;
+    const course = coursesTable.find((c) => c.id === courseId);
 
-  if (!course) {
-    return res.status(404).send({ message: "Course not found" });
-  }
+    if (!course) {
+      return res.status(404).send({ message: "Course not found" });
+    }
 
-  res.status(200).send(course);
-});
+    res.status(200).send(course);
+  },
+);
 
 export default coursesRouter;

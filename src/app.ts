@@ -15,7 +15,7 @@ const app = express();
 app.use(correlationIdMiddleware);
 app.use(requestLoggerMiddleware);
 
-// @TODO: openapi
+// @TODO: add openapi spec generation
 
 app.use(express.json());
 app.use(express.urlencoded());
