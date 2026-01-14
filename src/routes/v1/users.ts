@@ -1,45 +1,11 @@
 import express, { NextFunction, Request, Response } from "express";
+import {
+  fetchUserProgress,
+  updateUserProgress,
+} from "@/services/database/progress";
+import { createUser, getUser, userExists } from "@/services/database/users";
 
 const usersRouter = express.Router();
-
-// @TODO: fetch data from DB
-const usersData = [
-  { id: 1, email: "user1@example.com", password: "hashedpass1" },
-  { id: 2, email: "user2@example.com", password: "hashedpass2" },
-];
-
-type Progress = {
-  user_id: number;
-  course_id: number;
-  score: number;
-  completed_at: string;
-  ai_recommendations: number[];
-};
-
-const progressTable = new Map<string, Progress>([
-  [
-    "1-12345",
-    {
-      user_id: 1,
-      course_id: 12345,
-      score: 85,
-      completed_at: "2026-01-13T20:00:00Z",
-      ai_recommendations: [67890],
-    },
-  ],
-  [
-    "1-67890",
-    {
-      user_id: 1,
-      course_id: 67890,
-      score: 15,
-      completed_at: "2026-01-12T20:00:00Z",
-      ai_recommendations: [12345],
-    },
-  ],
-]);
-
-// @TODO: review code below
 
 // Auth middleware (simple mock - replace with JWT/bcrypt in production)
 const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
@@ -58,38 +24,30 @@ const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
 };
 
 // POST /users/register - Register new user
-usersRouter.post("/register", async (req, res) => {
+usersRouter.post("/users/register", async (req, res) => {
   const { email, password } = req.body;
 
   if (!email || !password) {
     return res.status(400).json({ error: "Email and password required" });
   }
 
-  const existingUser = usersData.find((u) => u.email === email);
-  if (existingUser) {
+  if (userExists(email)) {
     return res.status(409).json({ error: "User already exists" });
   }
 
-  const newUser = {
-    id: usersData.length + 1,
-    email,
-    password: `hashed_${password}`, // Mock hashing
-  };
+  const newUser = createUser(email, password);
 
-  usersData.push(newUser);
   res.status(201).json({
     message: "User registered",
-    user: { id: newUser.id, email: newUser.email },
+    user: newUser,
   });
 });
 
 // POST /users/login - Login user
-usersRouter.post("/login", (req, res) => {
+usersRouter.post("/users/login", (req, res) => {
   const { email, password } = req.body;
 
-  const user = usersData.find(
-    (u) => u.email === email && u.password === `hashed_${password}`,
-  );
+  const user = getUser(email, password);
   if (!user) {
     return res.status(401).json({ error: "Invalid credentials" });
   }
@@ -102,12 +60,6 @@ usersRouter.post("/login", (req, res) => {
   });
 });
 
-const fetchUserProgressFromDB = (userId: number, courseIds?: number[]) => {
-  return [...progressTable.values()].filter(
-    (p) => p.user_id === userId && courseIds?.includes(p.course_id),
-  );
-};
-
 // GET /users/:id/progress - Get all user progress
 // GET /users/:id/progress?courseIds=12345,67890 - Get progress for specific courses
 usersRouter.get("/users/:id/progress", authenticateUser, (req, res) => {
@@ -119,9 +71,9 @@ usersRouter.get("/users/:id/progress", authenticateUser, (req, res) => {
     return res.status(403).json({ error: "Access denied" });
   }
 
-  const userProgress = fetchUserProgressFromDB(
+  const userProgress = fetchUserProgress(
     userId,
-    courseIdsParam
+    courseIdsParam?.length
       ? courseIdsParam.split(",").map((id) => parseInt(id.trim(), 10))
       : [],
   );
@@ -132,14 +84,6 @@ usersRouter.get("/users/:id/progress", authenticateUser, (req, res) => {
 
   res.json(userProgress);
 });
-
-const updateUserProgressInDB = (userId: number, progress: Progress[]) => {
-  const progressUpdateMap = new Map<string, Progress>(
-    progress.map((p) => [`${p.user_id}-${p.course_id}`, p]),
-  );
-  progressUpdateMap.forEach((value, key) => progressTable.set(key, value));
-  return progressTable;
-};
 
 // POST /users/:id/progress - Update user progress
 usersRouter.post("/users/:id/progress", authenticateUser, (req, res) => {
@@ -158,7 +102,7 @@ usersRouter.post("/users/:id/progress", authenticateUser, (req, res) => {
   }
   */
 
-  const updatedProgessData = updateUserProgressInDB(userId, progressData);
+  const updatedProgessData = updateUserProgress(userId, progressData);
 
   res.json({ message: "Progress updated", updatedProgessData });
 });

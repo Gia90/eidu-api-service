@@ -3,7 +3,6 @@ import express from "express";
 const coursesRouter = express.Router();
 
 // @TODO: fetch data from S3
-// @TODO: id as number or string?
 const coursesData = [
   {
     id: 12345,
