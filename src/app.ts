@@ -1,10 +1,11 @@
 import express from "express";
 import correlationIdMiddleware from "./middlewares/correlationId";
 
-import heathCheckRouter from "./routes/v1/healthcheck";
-import requestLoggerMiddleware from "./middlewares/requestLogger";
-import errorLogger from "./middlewares/errorLogger";
 import errorHandler from "./middlewares/errorHanlder";
+import errorLogger from "./middlewares/errorLogger";
+import requestLoggerMiddleware from "./middlewares/requestLogger";
+import coursesRouter from "./routes/v1/courses";
+import heathCheckRouter from "./routes/v1/healthcheck";
 
 const app = express();
 
@@ -17,7 +18,7 @@ app.use(requestLoggerMiddleware);
 app.use(express.json());
 app.use(express.urlencoded());
 
-const routes = [heathCheckRouter];
+const routes = [heathCheckRouter, coursesRouter];
 
 app.use("/api/v1", routes);
 // Use v1 as default
